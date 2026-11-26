@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رابط</title>
+<meta name="description" content="اضغط لعرض المحتوى">
+<meta property="og:title" content="رابط">
+<meta property="og:description" content="اضغط لعرض المحتوى">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0f0a;--fg:#39ff7a;--red:#ff3b3b;--sbg:#0a0f0a;--sfg:#c9ffd9;--acc:#39ff7a;--card:#0d160f;--line:#1f6b3a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:'Cairo',Tahoma,Arial,sans-serif}
+body{background:var(--bg);color:var(--fg)}
+#hack{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px}
+#hack h1{font-size:clamp(2rem,9vw,3.6rem);margin:0;color:var(--red);font-weight:900;animation:blink 1s steps(2) infinite}
+#hack p{margin:0;font-size:1.1rem}
+#log{direction:ltr;text-align:left;font-family:monospace;font-size:.85rem;width:min(100%,420px);min-height:120px;white-space:pre-wrap}
+.bar{width:min(100%,420px);height:10px;border:1px solid var(--fg);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--fg)}
+@keyframes blink{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){#hack h1{animation:none}}
+#safe{display:none;background:var(--sbg);color:var(--sfg);min-height:100vh;padding:28px 20px 48px}
+#safe .wrap{max-width:640px;margin:0 auto}
+#safe h2{font-size:clamp(1.7rem,6vw,2.4rem);font-weight:900;margin:0 0 8px;color:var(--acc);text-shadow:0 0 12px rgba(57,255,122,.55)}
+#safe .lead{font-size:1.1rem;line-height:1.9;margin:0 0 22px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px 16px;margin:0 0 12px;line-height:1.8;box-shadow:0 0 10px rgba(57,255,122,.12)}
+.tip b{display:block;margin-bottom:2px;color:var(--acc)}
+.tip b::before{content:"[ ! ] ";opacity:.8}
+.foot{margin-top:24px;font-size:.95rem;opacity:.8}
+.credit{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:.78rem;line-height:1.9;opacity:.75}
+</style>
+</head>
+<body>
+<section id="hack" aria-live="polite">
+  <h1>⚠ تم اختراق جهازك ⚠</h1>
+  <p>جارٍ نسخ الصور والرسائل…</p>
+  <div class="bar"><i id="fill"></i></div>
+  <div id="log"></div>
+</section>
+
+<main id="safe">
+  <div class="wrap">
+    <h2>✔ جهازك سليم، لا تخاف</h2>
+    <p class="lead">هذي رسالة توعوية من مشروع مدرستنا. ما تم اختراق أي شيء، ولا أخذنا أي معلومة منك. لكنك ضغطت على رابط ما تعرف مصدره، ولو كان الرابط حقيقي كان ممكن يصير لك هالشي فعلاً.</p>
+
+    <div class="tip"><b>لا تضغط على أي رابط مجهول</b>حتى لو وصلك من صديق، الحسابات تنخترق وترسل روابط بدون علمهم.</div>
+    <div class="tip"><b>انتبه من العروض والجوائز</b>«ربحت جوال» أو «خصم 90%» غالباً فخ.</div>
+    <div class="tip"><b>لا تدخل بياناتك</b>كلمة المرور أو رمز التحقق أو بيانات البطاقة ما تنعطى لأي أحد أبداً.</div>
+    <div class="tip"><b>تأكد من الرابط قبل ما تفتحه</b>الأخطاء الإملائية والأسماء الغريبة علامة تحذير.</div>
+    <div class="tip"><b>فعّل التحقق بخطوتين</b>يحمي حسابك حتى لو انسرقت كلمة المرور.</div>
+    <div class="tip"><b>أبلغ شخص كبير موثوق</b>إذا شككت في شي، قول لأهلك أو معلمك.</div>
+
+    <p class="foot">شاركها مع أصحابك، التوعية تبدأ منك. 💚</p>
+    <div class="credit">المنسقة أ : حليمة<br>عمل الطالبة : عفاف عمر</div>
+  </div>
+</main>
+
+<script>
+(function(){
+  var lines=["> الاتصال بالجهاز...","> الوصول إلى الصور... 37%","> قراءة الرسائل... 68%","> نسخ كلمات المرور... 91%","> اكتمل!"];
+  var log=document.getElementById('log'),fill=document.getElementById('fill'),i=0;
+  var t=setInterval(function(){
+    if(i<lines.length){log.textContent+=lines[i]+"\n";fill.style.width=((i+1)/lines.length*100)+"%";i++;}
+    else{clearInterval(t);setTimeout(reveal,900);}
+  },900);
+  function reveal(){
+    document.getElementById('hack').style.display='none';
+    document.body.style.background='var(--sbg)';
+    document.getElementById('safe').style.display='block';
+    window.scrollTo(0,0);
+  }
+})();
+</script>
+</body>
+</html>
